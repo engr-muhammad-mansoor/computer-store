@@ -1,9 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.domain.InhousePart;
-import com.example.demo.domain.OutsourcedPart;
 import com.example.demo.repositories.InhousePartRepository;
-import com.example.demo.repositories.OutsourcedPartRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -59,6 +57,21 @@ public class InhousePartServiceImpl implements InhousePartService {
     public void deleteById(int theId) {
         Long theIdl=(long)theId;
         partRepository.deleteById(theIdl);
+    }
+
+    @Override
+    public InhousePart findByPartIdAndName(int partId, String name) {
+        return partRepository.findByPartIdAndName(partId,name);
+    }
+
+    @Override
+    public InhousePart findByPartIdOrName(int partId, String name) {
+        return partRepository.findByPartIdOrName(partId,name);
+    }
+
+    @Override
+    public InhousePart findByPartIdAndNameIgnoreCase(int partId, String name) {
+        return partRepository.findByPartIdAndNameIgnoreCase(partId, name);
     }
 
 }

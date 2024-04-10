@@ -1,33 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
-<html xmlns:th="https://www.thymeleaf.org">
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Part Form</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+    <!-- Bootstrap CSS -->
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+          integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f6f3e7; /* Change to desired background color */
+        }
+    </style>
+    <title>TechHub PC Parts Shop</title>
 </head>
 <body>
-<h1>Inhouse Part Detail</h1>
-<form action="#" th:action="@{/showFormAddInPart}" th:object="${inhousepart}" method="POST"}>
+<div class="container">
+    <h1 class="mt-5">Inhouse Part Detail</h1>
+    <form id="partForm" class="mt-3" th:action="@{/showFormAddInPart}" th:object="${inhousepart}" method="post">
 
-<!-- Add hidden form field to handle update -->
-    <p><input type="hidden" th:field="*{id}"/></p>
+        <!-- Add hidden form field to handle update -->
+        <input type="hidden" th:field="*{id}"/>
 
-<p><input type="text" th:field="*{name}" placeholder="Name" class="form-control mb-4 col-4"/></p>
+        <div class="mb-3">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" id="name" th:field="*{name}" type="text">
+        </div>
 
-<p><input type="text" path="price" th:field="*{price}" placeholder= "Price" class="form-control mb-4 col-4"/></p>
-<p th:if="${#fields.hasErrors('price')}" th:errors="*{price}">Price Error</p>
+        <div class="mb-3">
+            <label class="form-label" for="price">Price</label>
+            <input class="form-control" id="price" th:field="*{price}" type="text">
+            <p class="text-danger" th:errors="*{price}" th:if="${#fields.hasErrors('price')}">Price Error</p>
+        </div>
 
-<p><input type="text" path="inv" th:field="*{inv}" placeholder="Inventory" class="form-control mb-4 col-4"/></p>
-    <p th:if="${#fields.hasErrors('inv')}" th:errors="*{inv}">Inventory Error</p>
+        <div class="mb-3">
+            <label class="form-label" for="inv">Inventory</label>
+            <input class="form-control" id="inv" th:field="*{inv}" type="text">
+            <p class="text-danger" id="invError"></p>
+        </div>
 
-    <p><input type="text" th:field="*{partId}" placeholder="Part ID" class="form-control mb-4 col-4"/></p>
+        <div class="mb-3">
+            <label class="form-label" for="partId">Part ID</label>
+            <input class="form-control" id="partId" th:field="*{partId}" type="text">
+        </div>
 
-<p><input type="submit" value="Submit" /></p>
-</form>
-<p><errors path="price" cssClass=""error/><p>
+        <div class="mb-3">
+            <label class="form-label" for="maxInventory">Max Inventory</label>
+            <input class="form-control" id="maxInventory" th:field="*{maxInventory}" type="text">
+            <p class="text-danger" id="maxInvError"></p>
+        </div>
 
-<a href="http://localhost:8080/">Link
-    to Main Screen</a>
+        <div class="mb-3">
+            <label class="form-label" for="minInventory">Min Inventory</label>
+            <input class="form-control" id="minInventory" th:field="*{minInventory}" type="text">
+        </div>
+
+        <button class="btn btn-primary" type="submit">Submit</button>
+    </form>
+
+    <p class="mt-3">
+        <errors class="text-danger" path="price"/>
+    <p>
+
+        <a class="btn btn-dark mt-3" href="/">Return to Main Page</a>
+</div>
+
+<!-- Bootstrap JS (optional) -->
+<script crossorigin="anonymous"
+        integrity="sha384-KyZXEAg3QhqLMpG8r+Knujsl5+z5GqD7uFj3Kk5qmwld2lAwapCycQ2Kb0L+XjS3"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('partForm').addEventListener('submit', function(event) {
+        var minInventory = parseInt(document.getElementById('minInventory').value);
+        var maxInventory = parseInt(document.getElementById('maxInventory').value);
+        var inv = parseInt(document.getElementById('inv').value);
+        var invError = document.getElementById('invError');
+        var maxInvError = document.getElementById('maxInvError');
+
+        if (inv < minInventory || inv > maxInventory) {
+            invError.innerText = "Inventory must be between Min Inventory and Max Inventory.";
+            event.preventDefault();
+        } else {
+            invError.innerText = "";
+        }
+
+        if (minInventory >= maxInventory) {
+            maxInvError.innerText = "Max Inventory must be greater than Min Inventory.";
+            event.preventDefault();
+        } else {
+            maxInvError.innerText = "";
+        }
+    });
+</script>
 </body>
 </html>

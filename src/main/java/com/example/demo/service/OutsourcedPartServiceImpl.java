@@ -59,4 +59,9 @@ public class OutsourcedPartServiceImpl implements OutsourcedPartService{
         partRepository.deleteById(theIdl);
     }
 
+    @Override
+    public OutsourcedPart findByNameIgnoreCase(String name) {
+        return partRepository.findByNameIgnoreCase(name);
+    }
+
 }

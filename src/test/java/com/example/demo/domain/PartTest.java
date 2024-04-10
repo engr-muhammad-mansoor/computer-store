@@ -156,4 +156,28 @@ class PartTest {
         partOut.setId(1l);
         assertEquals(partIn.hashCode(),partOut.hashCode());
     }
+
+    @Test
+    void setMaxInventory() {
+        // Arrange
+        Part part = new InhousePart();
+
+        // Act
+        part.setMaxInventory(10);
+
+        // Assert
+        assertEquals(10, part.getMaxInventory());
+    }
+
+    @Test
+    void setMinInventory() {
+        // Arrange
+        Part part = new InhousePart();
+
+        // Act
+        part.setMinInventory(5);
+
+        // Assert
+        assertEquals(5, part.getMinInventory());
+    }
 }

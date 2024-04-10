@@ -11,7 +11,10 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.validation.Valid;
 import java.util.ArrayList;
@@ -51,7 +54,8 @@ public class AddProductController {
     @PostMapping("/showFormAddProduct")
     public String submitForm(@Valid @ModelAttribute("product") Product product, BindingResult bindingResult, Model theModel) {
         theModel.addAttribute("product", product);
-
+        ProductService repo1 = context.getBean(ProductServiceImpl.class);
+        boolean check = repo1.existsByNameIgnoreCase(product.getName());
         if(bindingResult.hasErrors()){
             ProductService productService = context.getBean(ProductServiceImpl.class);
             Product product2 = new Product();
@@ -86,9 +90,10 @@ public class AddProductController {
                 }
             }
             else{
+
                 product.setInv(0);
             }
-            repo.save(product);
+            if(!check) repo.save(product);
             return "confirmationaddproduct";
         }
     }
@@ -155,6 +160,7 @@ public class AddProductController {
         return "productForm";}
  //        return "confirmationassocpart";
     }
+
     @GetMapping("/removepart")
     public String removePart(@RequestParam("partID") int theID, Model theModel){
         theModel.addAttribute("product", product);

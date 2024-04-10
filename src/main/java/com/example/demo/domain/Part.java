@@ -10,29 +10,28 @@ import java.util.Set;
 
 /**
  *
- *
- *
- *
  */
 @Entity
 @ValidDeletePart
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name="part_type",discriminatorType = DiscriminatorType.INTEGER)
-@Table(name="Parts")
+@DiscriminatorColumn(name = "part_type", discriminatorType = DiscriminatorType.INTEGER)
+@Table(name = "Parts")
 public abstract class Part implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     long id;
     String name;
-    @Min(value = 0, message = "Price value must be positive")
-    double price;
-    @Min(value = 0, message = "Inventory value must be positive")
-    int inv;
+    @Min(value = 0, message = "Price value must be positive") double price;
+    @Min(value = 0, message = "Inventory value must be positive") int inv;
+
+
+    @Min(value = 0, message = "Inventory value must be positive") int maxInventory;
+
+    @Min(value = 0, message = "Inventory value must be positive") int minInventory;
 
     @ManyToMany
-    @JoinTable(name="product_part", joinColumns = @JoinColumn(name="part_id"),
-            inverseJoinColumns=@JoinColumn(name="product_id"))
-    Set<Product> products= new HashSet<>();
+    @JoinTable(name = "product_part", joinColumns = @JoinColumn(name = "part_id"), inverseJoinColumns = @JoinColumn(name = "product_id"))
+    Set<Product> products = new HashSet<>();
 
     public Part() {
     }
@@ -41,6 +40,25 @@ public abstract class Part implements Serializable {
         this.name = name;
         this.price = price;
         this.inv = inv;
+    }
+
+    public Part(long id, String name, double price, int inv, int maxInventory, int minInventory, Set<Product> products) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.maxInventory = maxInventory;
+        this.minInventory = minInventory;
+        this.products = products;
+    }
+
+    public Part(String name, double price, int inv, Integer maxInventory, Integer minInventory, Set<Product> products) {
+        this.name = name;
+        this.price = price;
+        this.inv = inv;
+        this.maxInventory = maxInventory;
+        this.minInventory = minInventory;
+        this.products = products;
     }
 
     public Part(long id, String name, double price, int inv) {
@@ -90,9 +108,10 @@ public abstract class Part implements Serializable {
         this.products = products;
     }
 
-    public String toString(){
+    public String toString() {
         return this.name;
     }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -101,6 +120,25 @@ public abstract class Part implements Serializable {
         Part part = (Part) o;
 
         return id == part.id;
+    }
+
+
+    // Getters and setters for the new fields...
+
+    public int getMaxInventory() {
+        return maxInventory;
+    }
+
+    public void setMaxInventory(int maxInventory) {
+        this.maxInventory = maxInventory;
+    }
+
+    public int getMinInventory() {
+        return minInventory;
+    }
+
+    public void setMinInventory(int minInventory) {
+        this.minInventory = minInventory;
     }
 
     @Override
