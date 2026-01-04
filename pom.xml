@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example</groupId>
-	<artifactId>demo</artifactId>
+	<artifactId>computer-store</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>demo</name>
-	<description>Demo project for Spring Boot</description>
+	<name>TechHub PC Parts Shop</name>
+	<description>Inventory Management System for PC Parts and Built Computers</description>
 	<properties>
 		<maven.compiler.source>1.17</maven.compiler.source>
 		<maven.compiler.target>1.17</maven.compiler.target>
