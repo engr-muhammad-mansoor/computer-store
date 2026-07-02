@@ -54,7 +54,7 @@ Before running this application, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/computer-store.git
+git clone https://github.com/engr-muhammad-mansoor/computer-store.git
 cd computer-store
 ```
 
